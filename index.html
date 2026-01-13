@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATWAYU PROPERTY | ตัวแทนอสังหาริมทรัพย์ระดับลักซ์ชัวรี่</title>
+
+    <!-- Google Fonts (Prompt & Sarabun for Thai Support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Configuration for Specific Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        natwayu: {
+                            green: '#064e3b',   /* Deep Forest Green */
+                            dark: '#022c22',    /* Darker Shade */
+                            gold: '#D4AF37',    /* Metallic Gold */
+                            goldlight: '#F4D06F',
+                            cream: '#F9F9F7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],      /* ใช้ Prompt สำหรับหัวข้อ */
+                        serif: ['Playfair Display', 'serif'], /* ใช้ Playfair สำหรับตัวเลขหรือคำภาษาอังกฤษเท่ๆ */
+                        body: ['Sarabun', 'sans-serif'],      /* ใช้ Sarabun สำหรับเนื้อหาอ่านยาวๆ */
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1600596542815-27bfef402399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'cta-pattern': "url('https://images.unsplash.com/photo-1513584685908-2274653dbf29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        .hover-card-zoom:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .map-pattern {
+            background-color: #e5e7eb;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-700 bg-natwayu-cream antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-natwayu-dark/95 backdrop-blur-sm shadow-lg border-b border-natwayu-gold/30 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div
+                        class="w-10 h-10 border-2 border-natwayu-gold flex items-center justify-center mr-3 rounded-sm">
+                        <span class="text-natwayu-gold font-serif text-xl font-bold">N</span>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-sans font-bold text-lg tracking-widest uppercase">Natwayu</h1>
+                        <p class="text-natwayu-gold text-xs tracking-[0.3em] uppercase">Property</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home"
+                        class="text-gray-300 hover:text-natwayu-gold transition-colors text-sm uppercase font-sans font-medium">หน้าหลัก</a>
+                    <a href="#categories"
+                        class="text-gray-300 hover:text-natwayu-gold transition-colors text-sm uppercase font-sans font-medium">ประเภททรัพย์</a>
+                    <a href="#featured"
+                        class="text-gray-300 hover:text-natwayu-gold transition-colors text-sm uppercase font-sans font-medium">รายการแนะนำ</a>
+                    <a href="#list-property"
+                        class="text-gray-300 hover:text-natwayu-gold transition-colors text-sm uppercase font-sans font-medium">ฝากขาย</a>
+                    <a href="#contact"
+                        class="px-6 py-2 bg-transparent border border-natwayu-gold text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-all duration-300 uppercase text-xs font-bold tracking-wider font-sans">
+                        ติดต่อเรา
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-natwayu-gold hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-natwayu-dark border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home"
+                    class="block px-3 py-2 text-base font-medium text-white hover:text-natwayu-gold font-sans">หน้าหลัก</a>
+                <a href="#categories"
+                    class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-natwayu-gold font-sans">ประเภททรัพย์</a>
+                <a href="#featured"
+                    class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-natwayu-gold font-sans">รายการแนะนำ</a>
+                <a href="#list-property"
+                    class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-natwayu-gold font-sans">ฝากขาย</a>
+                <a href="#contact"
+                    class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-natwayu-gold font-sans">ติดต่อ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="relative h-screen min-h-[600px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed">
+        <div class="absolute inset-0 bg-natwayu-dark/60"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-natwayu-gold font-sans font-medium tracking-widest uppercase mb-4 animate-fade-in-up">
+                ยินดีต้อนรับสู่ Natwayu</h2>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-sans text-white font-bold mb-8 leading-tight shadow-sm">
+                ค้นพบที่อยู่อาศัย<br><span class="italic text-natwayu-gold font-serif">ระดับมาสเตอร์พีซ</span>
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+                รวบรวมบ้านหรู ที่ดินทำเลทอง และคอนโดมิเนียมระดับไฮเอนด์ไว้เพื่อคุณ
+            </p>
+
+            <!-- Search Bar -->
+            <div class="bg-white/95 backdrop-blur rounded shadow-2xl p-4 md:p-2 max-w-4xl mx-auto">
+                <form class="flex flex-col md:flex-row gap-4 md:gap-0 md:divide-x md:divide-gray-200"
+                    onsubmit="event.preventDefault(); document.getElementById('featured').scrollIntoView();">
+
+                    <div class="flex-1 px-4 py-2 flex items-center">
+                        <i class="fas fa-map-marker-alt text-natwayu-green mr-3"></i>
+                        <div class="w-full text-left">
+                            <label class="block text-xs font-bold text-gray-500 uppercase font-sans">ทำเลที่ตั้ง</label>
+                            <input type="text" placeholder="เช่น สุขุมวิท, เขาใหญ่"
+                                class="w-full bg-transparent outline-none text-gray-800 placeholder-gray-400 font-sans">
+                        </div>
+                    </div>
+
+                    <div class="flex-1 px-4 py-2 flex items-center">
+                        <i class="fas fa-home text-natwayu-green mr-3"></i>
+                        <div class="w-full text-left">
+                            <label class="block text-xs font-bold text-gray-500 uppercase font-sans">ประเภท</label>
+                            <select class="w-full bg-transparent outline-none text-gray-800 cursor-pointer font-sans">
+                                <option>ทั้งหมด</option>
+                                <option>บ้านเดี่ยว</option>
+                                <option>คอนโดมิเนียม</option>
+                                <option>ที่ดิน</option>
+                                <option>วิลล่า</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 px-4 py-2 flex items-center">
+                        <i class="fas fa-tag text-natwayu-green mr-3"></i>
+                        <div class="w-full text-left">
+                            <label class="block text-xs font-bold text-gray-500 uppercase font-sans">งบประมาณ</label>
+                            <select class="w-full bg-transparent outline-none text-gray-800 cursor-pointer font-sans">
+                                <option>ทุกระดับราคา</option>
+                                <option>5 - 10 ล้านบาท</option>
+                                <option>10 - 50 ล้านบาท</option>
+                                <option>50 ล้านบาทขึ้นไป</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-2 md:pl-4">
+                        <button type="submit"
+                            class="w-full md:w-auto bg-natwayu-green hover:bg-natwayu-dark text-white px-8 py-4 uppercase text-sm font-bold tracking-wider transition-colors duration-300 h-full flex items-center justify-center shadow-lg font-sans">
+                            ค้นหา
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section (New) -->
+    <section id="categories" class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="text-natwayu-green font-bold tracking-widest uppercase text-sm block mb-2 font-sans">ประเภทอสังหาริมทรัพย์</span>
+                <h2 class="text-3xl font-sans text-gray-900 font-bold">เลือกชมตามความต้องการ</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div
+                    class="group bg-natwayu-cream p-6 rounded text-center cursor-pointer hover:bg-natwayu-green hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center mb-4 text-natwayu-gold group-hover:text-natwayu-green shadow-sm">
+                        <i class="fas fa-home text-2xl"></i>
+                    </div>
+                    <h3 class="font-sans font-bold text-lg text-natwayu-dark group-hover:text-white">บ้านเดี่ยว</h3>
+                    <p class="text-sm text-gray-500 mt-2 group-hover:text-gray-200">บ้านหรูและวิลล่า</p>
+                </div>
+
+                <!-- Category 2 -->
+                <div
+                    class="group bg-natwayu-cream p-6 rounded text-center cursor-pointer hover:bg-natwayu-green hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center mb-4 text-natwayu-gold group-hover:text-natwayu-green shadow-sm">
+                        <i class="fas fa-city text-2xl"></i>
+                    </div>
+                    <h3 class="font-sans font-bold text-lg text-natwayu-dark group-hover:text-white">คอนโดมิเนียม</h3>
+                    <p class="text-sm text-gray-500 mt-2 group-hover:text-gray-200">เพนท์เฮาส์ใจกลางเมือง</p>
+                </div>
+
+                <!-- Category 3 -->
+                <div
+                    class="group bg-natwayu-cream p-6 rounded text-center cursor-pointer hover:bg-natwayu-green hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center mb-4 text-natwayu-gold group-hover:text-natwayu-green shadow-sm">
+                        <i class="fas fa-tree text-2xl"></i>
+                    </div>
+                    <h3 class="font-sans font-bold text-lg text-natwayu-dark group-hover:text-white">ที่ดิน</h3>
+                    <p class="text-sm text-gray-500 mt-2 group-hover:text-gray-200">ที่ดินเปล่าศักยภาพสูง</p>
+                </div>
+
+                <!-- Category 4 -->
+                <div
+                    class="group bg-natwayu-cream p-6 rounded text-center cursor-pointer hover:bg-natwayu-green hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center mb-4 text-natwayu-gold group-hover:text-natwayu-green shadow-sm">
+                        <i class="fas fa-building text-2xl"></i>
+                    </div>
+                    <h3 class="font-sans font-bold text-lg text-natwayu-dark group-hover:text-white">อาคารพาณิชย์</h3>
+                    <p class="text-sm text-gray-500 mt-2 group-hover:text-gray-200">สำนักงานและตึกแถว</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section id="featured" class="py-20 md:py-28 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span
+                    class="text-natwayu-green font-bold tracking-widest uppercase text-sm block mb-2 font-sans">คัดสรรพิเศษเพื่อคุณ</span>
+                <h2 class="text-3xl md:text-5xl font-sans text-gray-900 font-bold">อสังหาริมทรัพย์แนะนำ</h2>
+                <div class="w-24 h-1 bg-natwayu-gold mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Property Card 1 -->
+                <div
+                    class="group bg-white rounded-sm shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer hover-card-zoom">
+                    <div class="relative h-64 overflow-hidden">
+                        <div
+                            class="absolute top-4 left-4 z-10 bg-natwayu-gold text-natwayu-dark text-xs font-bold px-3 py-1 uppercase tracking-wide font-sans">
+                            แนะนำ</div>
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Modern Villa"
+                            class="card-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white font-bold text-lg font-sans">฿145,000,000</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3
+                            class="text-xl font-sans font-bold text-natwayu-green mb-2 group-hover:text-natwayu-gold transition-colors">
+                            เดอะ เอมเมอรัลด์ วิลล่า</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-body"><i
+                                class="fas fa-map-marker-alt text-natwayu-gold mr-2"></i> สุขุมวิท 39, กรุงเทพฯ</p>
+                        <div
+                            class="flex justify-between items-center border-t border-gray-100 pt-4 text-gray-600 text-sm font-sans">
+                            <span class="flex items-center"><i class="fas fa-bed mr-2 text-natwayu-green"></i> 5
+                                นอน</span>
+                            <span class="flex items-center"><i class="fas fa-bath mr-2 text-natwayu-green"></i> 6
+                                น้ำ</span>
+                            <span class="flex items-center"><i
+                                    class="fas fa-ruler-combined mr-2 text-natwayu-green"></i> 650 ตร.ม.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 -->
+                <div
+                    class="group bg-white rounded-sm shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer hover-card-zoom">
+                    <div class="relative h-64 overflow-hidden">
+                        <div
+                            class="absolute top-4 left-4 z-10 bg-natwayu-dark text-white text-xs font-bold px-3 py-1 uppercase tracking-wide font-sans">
+                            มาใหม่</div>
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Luxury Condo"
+                            class="card-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white font-bold text-lg font-sans">฿85,000,000</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3
+                            class="text-xl font-sans font-bold text-natwayu-green mb-2 group-hover:text-natwayu-gold transition-colors">
+                            โอเชียนวิว เพนท์เฮาส์</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-body"><i
+                                class="fas fa-map-marker-alt text-natwayu-gold mr-2"></i> พัทยาเหนือ, ชลบุรี</p>
+                        <div
+                            class="flex justify-between items-center border-t border-gray-100 pt-4 text-gray-600 text-sm font-sans">
+                            <span class="flex items-center"><i class="fas fa-bed mr-2 text-natwayu-green"></i> 3
+                                นอน</span>
+                            <span class="flex items-center"><i class="fas fa-bath mr-2 text-natwayu-green"></i> 4
+                                น้ำ</span>
+                            <span class="flex items-center"><i
+                                    class="fas fa-ruler-combined mr-2 text-natwayu-green"></i> 320 ตร.ม.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 -->
+                <div
+                    class="group bg-white rounded-sm shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer hover-card-zoom">
+                    <div class="relative h-64 overflow-hidden">
+                        <div
+                            class="absolute top-4 left-4 z-10 bg-natwayu-green text-white text-xs font-bold px-3 py-1 uppercase tracking-wide font-sans">
+                            ที่ดิน</div>
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Land" class="card-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white font-bold text-lg font-sans">฿250,000,000</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3
+                            class="text-xl font-sans font-bold text-natwayu-green mb-2 group-hover:text-natwayu-gold transition-colors">
+                            ที่ดินแปลงสวย วิวเขาใหญ่</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-body"><i
+                                class="fas fa-map-marker-alt text-natwayu-gold mr-2"></i> ปากช่อง, นครราชสีมา</p>
+                        <div
+                            class="flex justify-between items-center border-t border-gray-100 pt-4 text-gray-600 text-sm font-sans">
+                            <span class="flex items-center"><i class="fas fa-vector-square mr-2 text-natwayu-green"></i>
+                                20 ไร่</span>
+                            <span class="flex items-center text-xs bg-gray-100 px-2 py-1 rounded">โฉนดพร้อมโอน</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#"
+                    class="inline-block border-2 border-natwayu-green text-natwayu-green hover:bg-natwayu-green hover:text-white px-10 py-3 uppercase text-sm font-bold tracking-widest transition-all duration-300 font-sans">
+                    ดูรายการทั้งหมด
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- List Your Property (New Call to Action) -->
+    <section id="list-property" class="relative py-24 bg-natwayu-dark bg-fixed bg-cover bg-center"
+        style="background-image: linear-gradient(rgba(6, 78, 59, 0.9), rgba(2, 44, 34, 0.95)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl md:text-5xl font-sans text-white font-bold mb-6">ต้องการฝากขายอสังหาริมทรัพย์?</h2>
+            <p class="text-gray-300 text-lg mb-10 leading-relaxed font-body">
+                ไว้วางใจให้ทีมงานมืออาชีพของ Natwayu Property ดูแลทรัพย์สินของคุณ <br
+                    class="hidden md:block">เรามีฐานลูกค้ากลุ่ม High Net Worth พร้อมแผนการตลาดระดับพรีเมียม
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#contact"
+                    class="bg-natwayu-gold hover:bg-white hover:text-natwayu-dark text-natwayu-dark font-bold uppercase px-8 py-4 tracking-wider transition-all duration-300 shadow-lg font-sans">
+                    ติดต่อฝากขาย
+                </a>
+                <a href="#"
+                    class="border border-white text-white hover:bg-white hover:text-natwayu-dark font-bold uppercase px-8 py-4 tracking-wider transition-all duration-300 font-sans">
+                    ขั้นตอนการบริการ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-natwayu-cream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-natwayu-green/5 hidden lg:block"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+
+                <div class="w-full lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-natwayu-gold"></div>
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="About Natwayu" class="w-full shadow-2xl rounded-sm relative z-10">
+                        <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-natwayu-green z-0 hidden md:block"></div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2">
+                    <span
+                        class="text-natwayu-gold font-bold tracking-widest uppercase text-sm mb-2 block font-sans">ปรัชญาของเรา</span>
+                    <h2 class="text-4xl font-sans text-natwayu-green font-bold mb-6">นิยามใหม่แห่งความหรูหรา</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-body">
+                        ที่ <strong class="text-natwayu-green">NATWAYU PROPERTY</strong>
+                        เราเชื่อว่าบ้านไม่ได้เป็นเพียงที่อยู่อาศัย แต่คือพื้นที่แห่งความสุข ความสำเร็จ
+                        และมรดกที่ส่งต่อได้ ด้วยประสบการณ์กว่า 20 ปี ในตลาดอสังหาริมทรัพย์ระดับลักซ์ชัวรี่
+                        เราพร้อมเชื่อมต่อคุณเข้ากับทรัพย์สินที่พิเศษที่สุด
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed font-body">
+                        ความซื่อสัตย์ ความเป็นส่วนตัว และความเป็นเลิศ คือหัวใจสำคัญในการให้บริการของเรา
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <h4 class="text-3xl font-serif text-natwayu-gold font-bold">150+</h4>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide font-sans">รายการทรัพย์พรีเมียม</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-serif text-natwayu-gold font-bold">100%</h4>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide font-sans">ความพึงพอใจลูกค้า</p>
+                        </div>
+                    </div>
+
+                    <a href="#contact"
+                        class="text-natwayu-green font-bold uppercase tracking-wider text-sm border-b-2 border-natwayu-gold pb-1 hover:text-natwayu-gold transition-colors font-sans">อ่านเพิ่มเติมเกี่ยวกับเรา</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials & Partners -->
+    <section class="py-20 bg-natwayu-green text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <i class="fas fa-quote-left text-4xl text-natwayu-gold mb-6 opacity-50"></i>
+                <h2 class="text-3xl md:text-4xl font-sans font-bold mb-12">ความไว้วางใจจากลูกค้า</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-20">
+                <!-- Testimonial 1 -->
+                <div
+                    class="bg-natwayu-dark/30 p-8 rounded border border-white/10 hover:border-natwayu-gold/50 transition-colors">
+                    <p class="italic text-gray-300 mb-6 font-body">"Natwayu Property
+                        ช่วยหาบ้านที่ตรงกับความต้องการของครอบครัวเราได้เกินความคาดหมาย ใส่ใจในทุกรายละเอียดจริงๆ"</p>
+                    <h4 class="font-sans font-bold text-natwayu-gold">คุณเจมส์ และ คุณศรันยา</h4>
+                    <p class="text-xs text-gray-400 uppercase mt-1 font-sans">นักลงทุน</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div
+                    class="bg-natwayu-dark/30 p-8 rounded border border-white/10 hover:border-natwayu-gold/50 transition-colors">
+                    <p class="italic text-gray-300 mb-6 font-body">"มืออาชีพและรักษาความเป็นส่วนตัวได้ดีมาก
+                        การขายบ้านเป็นเรื่องง่ายเมื่อมีทีมงานนี้ดูแล"</p>
+                    <h4 class="font-sans font-bold text-natwayu-gold">คุณเอเลน่า โรดริเกซ</h4>
+                    <p class="text-xs text-gray-400 uppercase mt-1 font-sans">สถาปนิก</p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div
+                    class="bg-natwayu-dark/30 p-8 rounded border border-white/10 hover:border-natwayu-gold/50 transition-colors">
+                    <p class="italic text-gray-300 mb-6 font-body">"ตั้งแต่การปรึกษาครั้งแรกจนถึงวันโอนกรรมสิทธิ์
+                        ทุกอย่างราบรื่นและดูพรีเมียมสมชื่อ"</p>
+                    <h4 class="font-sans font-bold text-natwayu-gold">คุณไมเคิล เฉิน</h4>
+                    <p class="text-xs text-gray-400 uppercase mt-1 font-sans">CEO, Tech Innovations</p>
+                </div>
+            </div>
+
+            <!-- Partner Logos -->
+            <div class="border-t border-white/10 pt-10">
+                <p class="text-center text-xs text-natwayu-gold uppercase tracking-[0.3em] mb-8 font-sans">
+                    พันธมิตรทางธุรกิจของเรา</p>
+                <div
+                    class="flex flex-wrap justify-center gap-12 md:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500 font-serif">
+                    <span class="text-xl font-bold">FORBES</span>
+                    <span class="text-xl font-bold">ARCHITECTURAL DIGEST</span>
+                    <span class="text-xl font-bold">LUXURY LIVING</span>
+                    <span class="text-xl font-bold">VOGUE HOMES</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row shadow-2xl rounded-sm overflow-hidden">
+
+                <!-- Contact Form -->
+                <div class="w-full lg:w-1/2 p-10 md:p-16 bg-white">
+                    <span
+                        class="text-natwayu-gold font-bold tracking-widest uppercase text-xs mb-2 block font-sans">ติดต่อเรา</span>
+                    <h2 class="text-3xl font-sans text-natwayu-green font-bold mb-8">เริ่มต้นการเดินทางของคุณ</h2>
+
+                    <form onsubmit="alert('ขอบคุณสำหรับข้อความ เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด'); return false;">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-gray-500 uppercase mb-2 font-sans">ชื่อจริง</label>
+                                <input type="text"
+                                    class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold transition-colors bg-transparent font-sans"
+                                    required>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-gray-500 uppercase mb-2 font-sans">นามสกุล</label>
+                                <input type="text"
+                                    class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold transition-colors bg-transparent font-sans"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 font-sans">อีเมล</label>
+                            <input type="email"
+                                class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold transition-colors bg-transparent font-sans"
+                                required>
+                        </div>
+
+                        <div class="mb-6">
+                            <label
+                                class="block text-xs font-bold text-gray-500 uppercase mb-2 font-sans">เบอร์โทรศัพท์</label>
+                            <input type="tel"
+                                class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold transition-colors bg-transparent font-sans">
+                        </div>
+
+                        <div class="mb-10">
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 font-sans">ข้อความ /
+                                สิ่งที่ต้องการ</label>
+                            <textarea rows="4"
+                                class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold transition-colors bg-transparent resize-none font-sans"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-natwayu-green hover:bg-natwayu-dark text-white font-bold uppercase text-sm px-8 py-4 tracking-wider transition-all duration-300 shadow-lg hover:shadow-xl font-sans">
+                            ส่งข้อความ
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map / Info Side -->
+                <div class="w-full lg:w-1/2 relative bg-natwayu-dark text-white">
+                    <div class="absolute inset-0 opacity-40 map-pattern"></div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-natwayu-green/90 to-natwayu-dark/90"></div>
+
+                    <div class="relative z-10 p-10 md:p-16 h-full flex flex-col justify-center">
+                        <h3 class="text-2xl font-sans font-bold mb-8 text-natwayu-gold">สำนักงานใหญ่</h3>
+
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-10 h-10 rounded-full border border-natwayu-gold flex items-center justify-center flex-shrink-0 mr-4">
+                                    <i class="fas fa-map-marker-alt text-natwayu-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold uppercase tracking-wider text-sm mb-1 font-sans">ที่อยู่</p>
+                                    <p class="text-gray-300 font-light font-body">155/53 หมู่ที่ 3 อำเภอ
+                                        พระนครศรีอยุธยา <br>จังหวัดพระนครศรีอยุธยา 13000</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-10 h-10 rounded-full border border-natwayu-gold flex items-center justify-center flex-shrink-0 mr-4">
+                                    <i class="fas fa-phone text-natwayu-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold uppercase tracking-wider text-sm mb-1 font-sans">โทรศัพท์</p>
+                                    <p class="text-gray-300 font-light font-body">035-951-545</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-10 h-10 rounded-full border border-natwayu-gold flex items-center justify-center flex-shrink-0 mr-4">
+                                    <i class="fas fa-envelope text-natwayu-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold uppercase tracking-wider text-sm mb-1 font-sans">อีเมล</p>
+                                    <p class="text-gray-300 font-light font-body">contact@natwayuproperty.co.th</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Visual Map Indicator -->
+                        <div
+                            class="mt-12 w-full h-40 bg-white/10 rounded border border-white/20 flex items-center justify-center relative overflow-hidden group cursor-pointer">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3865.534875400162!2d100.59975879999999!3d14.3384289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e275ce0f35c1af%3A0x62ddc5ca457f21fd!2z4Lia4Lij4Li04Lip4Lix4LiXIOC4hOC4iuC4o-C4seC4geC4qeC5jOC4geC4suC4o-C4muC4seC4jeC4iuC4teC5geC4peC4sOC4geC4juC4q-C4oeC4suC4oiDguIjguLPguIHguLHguJQ!5e0!3m2!1sth!2sth!4v1768285728444!5m2!1sth!2sth"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <div class="absolute bottom-2 right-2 text-xs bg-black/50 px-2 py-1 rounded text-white font-sans"
+                                target="">
+                                ดูแผนที่ Google Maps</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-natwayu-dark pt-20 pb-10 border-t border-natwayu-green">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-8 h-8 border border-natwayu-gold flex items-center justify-center mr-2">
+                            <span class="text-natwayu-gold font-serif font-bold">N</span>
+                        </div>
+                        <h3 class="text-white font-sans font-bold text-lg tracking-widest uppercase">Natwayu</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6 font-body">
+                        มาตรฐานใหม่แห่งวงการอสังหาริมทรัพย์ ผสานความดั้งเดิมและนวัตกรรมเพื่อผลลัพธ์ที่เหนือกว่า
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i
+                                class="fab fa-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-6 font-sans">สำรวจ</h4>
+                    <ul class="space-y-3 text-sm text-gray-400 font-body">
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">รายการแนะนำ</a></li>
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">โครงการใหม่</a></li>
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">ทรัพย์สินที่ขายแล้ว</a></li>
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">บทวิเคราะห์ตลาด</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-6 font-sans">บริษัท</h4>
+                    <ul class="space-y-3 text-sm text-gray-400 font-body">
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">เกี่ยวกับเรา</a></li>
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">ร่วมงานกับเรา</a></li>
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="#" class="hover:text-natwayu-gold transition-colors">เงื่อนไขการใช้งาน</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-6 font-sans">จดหมายข่าว</h4>
+                    <p class="text-gray-400 text-sm mb-4 font-body">ติดตามข่าวสารและทรัพย์สินใหม่ๆ ก่อนใคร</p>
+                    <div class="flex">
+                        <input type="email" placeholder="อีเมลของคุณ"
+                            class="bg-white/5 border border-white/10 text-white px-4 py-2 w-full focus:outline-none focus:border-natwayu-gold text-sm font-sans">
+                        <button
+                            class="bg-natwayu-gold text-natwayu-dark px-4 py-2 uppercase font-bold text-xs hover:bg-white transition-colors font-sans">สมัคร</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-xs mb-4 md:mb-0 font-sans">&copy; 2024 Natwayu Property. สงวนลิขสิทธิ์</p>
+                <div class="flex space-x-6 text-gray-500 text-xs font-sans">
+                    <a href="#" class="hover:text-white transition-colors">เงื่อนไขการใช้งาน</a>
+                    <a href="#" class="hover:text-white transition-colors">ความเป็นส่วนตัว</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-xl');
+                navbar.classList.add('py-0');
+            } else {
+                navbar.classList.remove('shadow-xl');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+
+</html>

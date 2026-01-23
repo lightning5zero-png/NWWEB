@@ -1,8 +1,19 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { supabase } from '../lib/supabaseClient'
 import { MapPin, Bed, Bath, Ruler, Loader2 } from 'lucide-vue-next'
 import PropertyDetail from './PropertyDetail.vue'
+
+const props = defineProps({
+  filters: {
+    type: Object,
+    default: () => ({
+      location: '',
+      type: 'ทั้งหมด',
+      budget: 'ทุกระดับราคา'
+    })
+  }
+})
 
 const properties = ref([])
 const loading = ref(true)
@@ -21,6 +32,39 @@ const fetchProperties = async () => {
   }
   loading.value = false
 }
+
+const parsePrice = (priceStr) => {
+  if (!priceStr) return 0
+  return Number(priceStr.replace(/\D/g, ''))
+}
+
+const filteredProperties = computed(() => {
+  return properties.value.filter(property => {
+    // 1. Filter by Location
+    if (props.filters.location && !property.location.includes(props.filters.location)) {
+      return false
+    }
+
+    // 2. Filter by Type
+    if (props.filters.type !== 'ทั้งหมด' && property.type !== props.filters.type) {
+      return false
+    }
+
+    // 3. Filter by Budget
+    const price = parsePrice(property.price)
+    if (props.filters.budget === 'ตำกว่า 10 ล้านบาท' && price >= 10000000) {
+      return false
+    }
+    if (props.filters.budget === '10 - 50 ล้านบาท' && (price < 10000000 || price > 50000000)) {
+      return false
+    }
+    if (props.filters.budget === '50 ล้านบาทขึ้นไป' && price < 50000000) {
+      return false
+    }
+
+    return true
+  })
+})
 
 const openDetail = (property) => {
   selectedProperty.value = property
@@ -48,14 +92,14 @@ onMounted(() => {
       </div>
 
       <!-- Empty State -->
-      <div v-else-if="properties.length === 0" class="text-center py-20 bg-natwayu-cream rounded-xl border-2 border-dashed border-gray-200">
-        <p class="text-gray-500 font-sans">ยังไม่มีรายการทรัพย์สินในขณะนี้ โปรดกลับมาตรวจสอบใหม่ภายหลัง</p>
+      <div v-else-if="filteredProperties.length === 0" class="text-center py-20 bg-natwayu-cream rounded-xl border-2 border-dashed border-gray-200">
+        <p class="text-gray-500 font-sans">ขออภัย ไม่พบรายการที่ตรงกับการค้นหาของคุณ โปรดลองใช้ตัวกรองอื่น</p>
       </div>
 
       <!-- Property Grid -->
       <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         <div 
-          v-for="property in properties" 
+          v-for="property in filteredProperties" 
           :key="property.id" 
           @click="openDetail(property)"
           class="group bg-white rounded-sm shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer hover-card-zoom"

@@ -12,6 +12,11 @@ const router = useRouter()
 const properties = ref([])
 const loading = ref(true)
 const modalOpen = ref(false)
+
+const provinces = [
+  'กรุงเทพมหานคร', 'พระนครศรีอยุธยา', 'นนทบุรี', 'ปทุมธานี', 'สมุทรปราการ',
+  'ชลบุรี', 'เชียงใหม่', 'ภูเก็ต', 'ประจวบคีรีขันธ์', 'กาญจนบุรี', 'ระยอง'
+]
 const isEditing = ref(false)
 const submitLoading = ref(false)
 const uploadLoading = ref(false)
@@ -173,6 +178,18 @@ const handleDelete = async (id) => {
   }
 }
 
+const handlePriceInput = (e) => {
+  let val = e.target.value
+  // Keep only digits
+  let digits = val.replace(/\D/g, '')
+  if (!digits) {
+    propertyForm.value.price = ''
+    return
+  }
+  // Format with commas and prepend ฿
+  propertyForm.value.price = '฿' + Number(digits).toLocaleString()
+}
+
 onMounted(() => {
   fetchProperties()
 })
@@ -271,12 +288,21 @@ onMounted(() => {
             
             <div>
               <label class="block text-xs font-bold text-gray-500 uppercase mb-2">ราคา</label>
-              <input v-model="propertyForm.price" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold font-sans" placeholder="เช่น ฿45,000,000">
+              <input 
+                :value="propertyForm.price" 
+                @input="handlePriceInput"
+                required 
+                class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold font-sans" 
+                placeholder="เช่น ฿45,000,000"
+              >
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-gray-500 uppercase mb-2">ทำเลที่ตั้ง</label>
-              <input v-model="propertyForm.location" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold font-sans" placeholder="เช่น ทองหล่อ, กรุงเทพฯ">
+              <label class="block text-xs font-bold text-gray-500 uppercase mb-2">จังหวัด / ทำเลที่ตั้ง</label>
+              <select v-model="propertyForm.location" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold font-sans bg-transparent">
+                <option value="" disabled>เลือกจังหวัด</option>
+                <option v-for="province in provinces" :key="province" :value="province">{{ province }}</option>
+              </select>
             </div>
 
             <div class="md:col-span-2">

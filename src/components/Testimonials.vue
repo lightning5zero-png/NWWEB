@@ -17,7 +17,7 @@ const testimonials = [
   }
 ]
 
-const partners = ['FORBES', 'ARCHITECTURAL DIGEST', 'LUXURY LIVING', 'VOGUE HOMES']
+const partners = ['KHOTCHARAK ACCOUNTING AND LAW', 'KHASHIN EXPORT', 'TTC LEGACY GROUP', 'P&O LOGISTICS']
 </script>
 
 <template>

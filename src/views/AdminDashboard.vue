@@ -4,7 +4,8 @@ import { useRouter } from 'vue-router'
 import { supabase } from '../lib/supabaseClient'
 import { 
   Plus, Edit2, Trash2, LogOut, Upload, Loader2, 
-  Home, Bed, Bath, Maximize, MapPin, Tag, Image as ImageIcon
+  Home, Bed, Bath, Maximize, MapPin, Tag, Image as ImageIcon,
+  X, ExternalLink, FileText
 } from 'lucide-vue-next'
 
 const router = useRouter()
@@ -13,6 +14,7 @@ const loading = ref(true)
 const modalOpen = ref(false)
 const isEditing = ref(false)
 const submitLoading = ref(false)
+const uploadLoading = ref(false)
 
 const propertyForm = ref({
   id: null,
@@ -22,9 +24,12 @@ const propertyForm = ref({
   beds: '',
   baths: '',
   area: '',
-  image_url: '',
+  image_url: '', // Main Image
+  images: [],     // Gallery Images
   tag: 'แนะนำ',
-  type: 'บ้านเดี่ยว'
+  type: 'บ้านเดี่ยว',
+  description: '',
+  map_link: ''
 })
 
 const fetchProperties = async () => {
@@ -54,22 +59,25 @@ const openAddModal = () => {
     baths: '',
     area: '',
     image_url: '',
+    images: [],
     tag: 'แนะนำ',
-    type: 'บ้านเดี่ยว'
+    type: 'บ้านเดี่ยว',
+    description: '',
+    map_link: ''
   }
   modalOpen.value = true
 }
 
 const openEditModal = (property) => {
   isEditing.value = true
-  propertyForm.value = { ...property }
+  propertyForm.value = { 
+    ...property,
+    images: property.images || [] // Ensure it's an array
+  }
   modalOpen.value = true
 }
 
-const handleFileUpload = async (event) => {
-  const file = event.target.files[0]
-  if (!file) return
-
+const uploadFile = async (file) => {
   const fileExt = file.name.split('.').pop()
   const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`
   const filePath = `property-images/${fileName}`
@@ -78,23 +86,51 @@ const handleFileUpload = async (event) => {
     .from('property-images')
     .upload(filePath, file)
 
-  if (uploadError) {
-    alert('อัปโหลดรูปล้มเหลว: ' + uploadError.message)
-    return
-  }
+  if (uploadError) throw uploadError
 
   const { data: { publicUrl } } = supabase.storage
     .from('property-images')
     .getPublicUrl(filePath)
 
-  propertyForm.value.image_url = publicUrl
+  return publicUrl
+}
+
+const handleMainImageUpload = async (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+  
+  uploadLoading.value = true
+  try {
+    propertyForm.value.image_url = await uploadFile(file)
+  } catch (error) {
+    alert('อัปโหลดรูปล้มเหลว: ' + error.message)
+  }
+  uploadLoading.value = false
+}
+
+const handleGalleryUpload = async (event) => {
+  const files = Array.from(event.target.files)
+  if (files.length === 0) return
+
+  uploadLoading.value = true
+  try {
+    const uploadPromises = files.map(file => uploadFile(file))
+    const urls = await Promise.all(uploadPromises)
+    propertyForm.value.images = [...propertyForm.value.images, ...urls]
+  } catch (error) {
+    alert('อัปโหลดแกลเลอรีล้มเหลว: ' + error.message)
+  }
+  uploadLoading.value = false
+}
+
+const removeGalleryImage = (index) => {
+  propertyForm.value.images.splice(index, 1)
 }
 
 const handleSubmit = async () => {
   submitLoading.value = true
   const { id, ...data } = propertyForm.value
   
-  // Clean empty numbers
   const payload = {
     ...data,
     beds: data.beds || null,
@@ -145,7 +181,7 @@ onMounted(() => {
 <template>
   <div class="min-h-screen bg-gray-50 flex flex-col">
     <!-- Navbar -->
-    <nav class="bg-natwayu-dark text-white px-6 py-4 flex justify-between items-center shadow-lg">
+    <nav class="bg-natwayu-dark text-white px-6 py-4 flex justify-between items-center shadow-lg sticky top-0 z-[60]">
       <div class="flex items-center space-x-3">
         <div class="w-8 h-8 border border-natwayu-gold flex items-center justify-center">
           <span class="text-natwayu-gold font-serif font-bold">N</span>
@@ -207,7 +243,10 @@ onMounted(() => {
                   <Trash2 class="w-4 h-4" />
                 </button>
               </div>
-              <span class="text-gray-400 text-[10px] font-mono">{{ prop.type }}</span>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-400 text-[10px] font-mono">{{ prop.type }}</span>
+                <span class="text-[9px] text-gray-300">{{ prop.images?.length || 0 }} รูป</span>
+              </div>
             </div>
           </div>
         </div>
@@ -217,7 +256,7 @@ onMounted(() => {
     <!-- Modal Form -->
     <div v-if="modalOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div class="absolute inset-0 bg-natwayu-dark/60 backdrop-blur-sm" @click="modalOpen = false"></div>
-      <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden max-h-[90vh] flex flex-col">
         <div class="bg-natwayu-dark p-6 text-white flex justify-between items-center">
           <h2 class="text-xl font-bold font-sans">{{ isEditing ? 'แก้ไขข้อมูลทรัพย์สิน' : 'เพิ่มทรัพย์สินใหม่' }}</h2>
           <button @click="modalOpen = false" class="text-gray-400 hover:text-white">✕</button>
@@ -241,19 +280,52 @@ onMounted(() => {
             </div>
 
             <div class="md:col-span-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase mb-2">อัปโหลดรูปภาพหลัก</label>
+              <label class="block text-xs font-bold text-gray-500 uppercase mb-2 flex items-center justify-between">
+                <span>รูปภาพหลัก (Main Image)</span>
+                <Loader2 v-if="uploadLoading" class="w-3 h-3 animate-spin text-natwayu-gold" />
+              </label>
               <div class="flex items-center space-x-4">
                 <div class="flex-1">
-                  <input @change="handleFileUpload" type="file" accept="image/*" class="hidden" id="fileIn">
-                  <label for="fileIn" class="flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-4 cursor-pointer hover:border-natwayu-gold transition-colors">
-                    <Upload class="w-5 h-5 mr-2 text-gray-400" />
-                    <span class="text-sm font-sans text-gray-500">เลือกรูปภาพ</span>
+                  <input @change="handleMainImageUpload" type="file" accept="image/*" class="hidden" id="mainFile">
+                  <label for="mainFile" class="flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-3 cursor-pointer hover:border-natwayu-gold transition-colors">
+                    <ImageIcon class="w-4 h-4 mr-2 text-gray-400" />
+                    <span class="text-xs font-sans text-gray-500">เลือกรูปหลัก</span>
                   </label>
                 </div>
-                <div v-if="propertyForm.image_url" class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border">
+                <div v-if="propertyForm.image_url" class="w-16 h-16 rounded overflow-hidden border">
                   <img :src="propertyForm.image_url" class="w-full h-full object-cover">
                 </div>
               </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-gray-500 uppercase mb-2">แกลเลอรีรูปภาพ (Gallery Images)</label>
+              <div class="grid grid-cols-4 sm:grid-cols-6 gap-3 mb-4">
+                <div v-for="(img, idx) in propertyForm.images" :key="idx" class="relative group aspect-square rounded border overflow-hidden">
+                  <img :src="img" class="w-full h-full object-cover">
+                  <button @click="removeGalleryImage(idx)" type="button" class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <X class="w-3 h-3" />
+                  </button>
+                </div>
+                <label class="flex items-center justify-center aspect-square border-2 border-dashed border-gray-300 rounded cursor-pointer hover:border-natwayu-gold transition-colors">
+                  <input @change="handleGalleryUpload" type="file" accept="image/*" multiple class="hidden">
+                  <Plus class="w-5 h-5 text-gray-400" />
+                </label>
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-gray-500 uppercase mb-2 flex items-center">
+                <FileText class="w-3 h-3 mr-1" />รายละเอียดทรัพย์สิน
+              </label>
+              <textarea v-model="propertyForm.description" rows="4" class="w-full border border-gray-200 rounded-md p-3 focus:outline-none focus:border-natwayu-gold font-sans text-sm" placeholder="ใส่ข้อมูลรายละเอียด คอนเซปต์ หรือจุดเด่นของทรัพย์สิน..."></textarea>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-gray-500 uppercase mb-2 flex items-center">
+                <MapPin class="w-3 h-3 mr-1" />ลิงก์ Google Maps
+              </label>
+              <input v-model="propertyForm.map_link" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-natwayu-gold font-sans" placeholder="วางลิงก์จาก Google Maps ที่นี่">
             </div>
 
             <div class="grid grid-cols-3 gap-4 md:col-span-2">

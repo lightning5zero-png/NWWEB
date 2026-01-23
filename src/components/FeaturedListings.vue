@@ -2,9 +2,12 @@
 import { ref, onMounted } from 'vue'
 import { supabase } from '../lib/supabaseClient'
 import { MapPin, Bed, Bath, Ruler, Loader2 } from 'lucide-vue-next'
+import PropertyDetail from './PropertyDetail.vue'
 
 const properties = ref([])
 const loading = ref(true)
+const selectedProperty = ref(null)
+const isModalOpen = ref(false)
 
 const fetchProperties = async () => {
   loading.value = true
@@ -17,6 +20,11 @@ const fetchProperties = async () => {
     properties.value = data
   }
   loading.value = false
+}
+
+const openDetail = (property) => {
+  selectedProperty.value = property
+  isModalOpen.value = true
 }
 
 onMounted(() => {
@@ -46,7 +54,12 @@ onMounted(() => {
 
       <!-- Property Grid -->
       <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        <div v-for="property in properties" :key="property.id" class="group bg-white rounded-sm shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer hover-card-zoom">
+        <div 
+          v-for="property in properties" 
+          :key="property.id" 
+          @click="openDetail(property)"
+          class="group bg-white rounded-sm shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer hover-card-zoom"
+        >
           <div class="relative h-64 overflow-hidden">
             <div class="absolute top-4 left-4 z-10 bg-natwayu-gold text-natwayu-dark text-xs font-bold px-3 py-1 uppercase tracking-wide font-sans">
               {{ property.tag }}
@@ -85,5 +98,13 @@ onMounted(() => {
         </a>
       </div>
     </div>
+
+    <!-- Detail Modal -->
+    <PropertyDetail 
+      v-if="selectedProperty" 
+      :property="selectedProperty" 
+      :is-open="isModalOpen" 
+      @close="isModalOpen = false" 
+    />
   </section>
 </template>

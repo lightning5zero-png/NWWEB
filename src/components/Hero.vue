@@ -1,5 +1,6 @@
 <script setup>
 import { reactive } from 'vue'
+import { provinces } from '../constants/provinces'
 
 const emit = defineEmits(['search'])
 
@@ -8,11 +9,6 @@ const filters = reactive({
   type: 'ทั้งหมด',
   budget: 'ทุกระดับราคา'
 })
-
-const provinces = [
-  'กรุงเทพมหานคร', 'พระนครศรีอยุธยา', 'นนทบุรี', 'ปทุมธานี', 'สมุทรปราการ',
-  'ชลบุรี', 'เชียงใหม่', 'ภูเก็ต', 'ประจวบคีรีขันธ์', 'กาญจนบุรี', 'ระยอง'
-]
 
 const submitSearch = () => {
   emit('search', { ...filters })

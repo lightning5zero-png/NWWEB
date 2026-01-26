@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../lib/supabaseClient'
+import { provinces } from '../constants/provinces'
 import { 
   Plus, Edit2, Trash2, LogOut, Upload, Loader2, 
   Home, Bed, Bath, Maximize, MapPin, Tag, Image as ImageIcon,
@@ -13,10 +14,6 @@ const properties = ref([])
 const loading = ref(true)
 const modalOpen = ref(false)
 
-const provinces = [
-  'กรุงเทพมหานคร', 'พระนครศรีอยุธยา', 'นนทบุรี', 'ปทุมธานี', 'สมุทรปราการ',
-  'ชลบุรี', 'เชียงใหม่', 'ภูเก็ต', 'ประจวบคีรีขันธ์', 'กาญจนบุรี', 'ระยอง'
-]
 const isEditing = ref(false)
 const submitLoading = ref(false)
 const uploadLoading = ref(false)

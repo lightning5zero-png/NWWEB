@@ -14,7 +14,7 @@
             มาตรฐานใหม่แห่งวงการอสังหาริมทรัพย์ ผสานความดั้งเดิมและนวัตกรรมเพื่อผลลัพธ์ที่เหนือกว่า
           </p>
           <div class="flex space-x-4">
-            <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61571829055497" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i class="fab fa-facebook-f"></i></a>
             <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i class="fab fa-instagram"></i></a>
             <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-natwayu-gold hover:bg-natwayu-gold hover:text-natwayu-dark transition-colors"><i class="fab fa-line"></i></a>
           </div>
